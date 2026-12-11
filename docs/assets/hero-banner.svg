@@ -41,7 +41,7 @@
   <circle cx="58" cy="56" r="5" fill="#EC4899" class="pulse"/>
   <text x="74" y="61" fill="#EC4899" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="13" font-weight="700" letter-spacing="2">SHINRABANSHOUNORYUUSHIN</text>
   <text x="54" y="128" fill="#f8fafc" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="44" font-weight="800">ShinraBanshou</text>
-  <text x="54" y="168" fill="#cbd5e1" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="19" font-weight="500">C++23 Windows systems tools, networking & open-source hub.</text>
+  <text x="54" y="168" fill="#cbd5e1" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="19" font-weight="500">C++23 Windows systems tools, networking &amp; open-source hub.</text>
   <rect x="54" y="198" width="660" height="40" rx="10" fill="#0f172a" stroke="#EC4899" stroke-opacity="0.4" stroke-width="1"/>
   <text x="72" y="224" fill="#e2e8f0" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="15" font-weight="600">shinrabanshounoryuushin.github.io</text>
 </svg>
