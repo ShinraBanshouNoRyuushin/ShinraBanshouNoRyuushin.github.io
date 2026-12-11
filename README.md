@@ -1,18 +1,11 @@
-# ShinraBanshouNoRyuushin — Automated GitHub Pages SEO Hub
+<div align="center">
+  <img src="docs/assets/hero-banner.svg" alt="shinrabanshounoryuushin.github.io" width="100%" />
+  <br /><br />
+  <a href="https://shinrabanshounoryuushin.github.io/"><img src="https://img.shields.io/badge/Live_Site-shinrabanshounoryuushin.github.io-EC4899?style=flat-square" alt="Live Site" /></a>
+  <a href="https://github.com/ShinraBanshouNoRyuushin/ShinraBanshouNoRyuushin.github.io/actions"><img src="https://img.shields.io/github/actions/workflow/status/ShinraBanshouNoRyuushin/ShinraBanshouNoRyuushin.github.io/seo_pages_and_indexnow.yml?branch=Master&style=flat-square" alt="Deploy" /></a>
+</div>
 
-Live site: **[https://shinrabanshounoryuushin.github.io](https://shinrabanshounoryuushin.github.io)**
+Interactive portfolio, live demo showcase, and automated SEO/IndexNow hub for **ShinraBanshouNoRyuushin**.
 
-This repository automatically builds and deploys the search-engine-indexed portfolio, per-repository landing pages, structured JSON-LD (`Person` + `SoftwareApplication`), `sitemap.xml`, `robots.txt`, and `llms.txt` for **[ShinraBanshouNoRyuushin](https://github.com/ShinraBanshouNoRyuushin)**, and broadcasts every update to **IndexNow** (Bing, DuckDuckGo, Yandex, Naver, Seznam, Copilot, and ChatGPT Search).
-
-## How Automation Works
-
-1. **Daily + On-Demand Sync (`.github/workflows/seo_pages_and_indexnow.yml`)**: Queries the live GitHub REST API for all public repositories owned by `ShinraBanshouNoRyuushin` along with their latest releases, descriptions, topics, and timestamps.
-2. **Static SEO Site Generation (`scripts/build_site.py`)**: Generates `_site/index.html`, individual `/projects/<repo>/index.html` landing pages, `sitemap.xml`, `robots.txt`, `llms.txt`, and the `<INDEXNOW_KEY>.txt` verification file.
-3. **GitHub Pages Deployment**: Deploys `_site/` directly via `actions/deploy-pages@v5`.
-4. **Automated IndexNow Ping (`scripts/submit_indexnow.py`)**: Extracts every URL from `sitemap.xml` and submits it to `https://api.indexnow.org/IndexNow` after deployment.
-
-## Optional Verification Variables
-
-To verify ownership in Google Search Console or Bing Webmaster Tools without editing HTML, set repository variables under **Settings → Secrets and variables → Actions → Variables**:
-- `GOOGLE_SITE_VERIFICATION`: The `content="..."` token from Google Search Console's HTML tag method.
-- `BING_SITE_VERIFICATION`: The `content="..."` token from Bing Webmaster Tools (if not using 1-click Google Search Console import).
+- **Zero-dependency Python generator (`scripts/build_site.py`):** Pulls live GitHub repository and release metadata, builds the animated constellation homepage + per-project landing pages (`/projects/<repo>/`), wires multi-size favicons (`favicon.svg`, `favicon.ico`, `favicon-32x32.png`, `apple-touch-icon.png`), and outputs `sitemap.xml`, `robots.txt`, and `llms.txt`.
+- **Auto-deployed via GitHub Actions:** Builds, publishes to GitHub Pages, and broadcasts updated URLs to IndexNow automatically on every push and daily at `03:00 UTC`.
