@@ -1,0 +1,12 @@
+name: Report an Issue
+description: Report a broken link, visual glitch, or documentation fix.
+title: "[Issue]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the issue and where you saw it.
+    validations:
+      required: true
