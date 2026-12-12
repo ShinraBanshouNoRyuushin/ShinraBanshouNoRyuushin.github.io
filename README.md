@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/hero-banner.svg" alt="shinrabanshounoryuushin.github.io" width="100%" />
+  <img src="docs/assets/hero-banner.webp" alt="shinrabanshounoryuushin.github.io" width="100%" />
   <br /><br />
   <a href="https://shinrabanshounoryuushin.github.io/"><img src="https://img.shields.io/badge/Live_Site-shinrabanshounoryuushin.github.io-EC4899?style=flat-square" alt="Live Site" /></a>
   <a href="https://github.com/ShinraBanshouNoRyuushin/ShinraBanshouNoRyuushin.github.io/actions"><img src="https://img.shields.io/github/actions/workflow/status/ShinraBanshouNoRyuushin/ShinraBanshouNoRyuushin.github.io/seo_pages_and_indexnow.yml?branch=Master&style=flat-square" alt="Deploy" /></a>
