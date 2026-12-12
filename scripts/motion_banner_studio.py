@@ -258,23 +258,88 @@ function drawTypography(p, accent, accent2, textAlign='left') {
     roundRect(ctx, px, py, pw, ph, 9);
     ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
     ctx.fill();
-    ctx.lineWidth = 1.25;
+    ctx.lineWidth = i === 0 ? 1.5 : 1.25;
     ctx.strokeStyle = i === 0 ? accent : 'rgba(148, 163, 184, 0.35)';
+    if (i === 0) { ctx.shadowColor = accent; ctx.shadowBlur = 8 * pulse; }
     ctx.stroke();
+    ctx.shadowBlur = 0;
     ctx.fillStyle = i === 0 ? '#ffffff' : '#e2e8f0';
     ctx.fillText(label, px + 13, py + 20.5);
     px += pw + 12;
   }
 
-  // Outer sleek border frame
-  roundRect(ctx, 1.5, 1.5, W - 3, H - 3, 18);
-  ctx.lineWidth = 2;
-  const brd = ctx.createLinearGradient(0, 0, W, H);
-  brd.addColorStop(0, accent);
-  brd.addColorStop(0.5, 'rgba(148, 163, 184, 0.2)');
-  brd.addColorStop(1, accent2);
-  ctx.strokeStyle = brd;
+  // Animated Glowing Perimeter Border (multi-pass rotating conic aura + dual-head traveling laser comets)
+  const bx = 5, by = 5, bw = W - 10, bh = H - 10, br = 18;
+  const perim = 2 * (bw + bh - 4 * br) + TAU * br;
+  const breath = 0.72 + 0.28 * Math.sin(p * TAU);
+  const angle = p * TAU;
+
+  // Rotating conic gradient for continuous luminous sweep around all 4 edges
+  const conic = ctx.createConicGradient(angle, W / 2, H / 2);
+  conic.addColorStop(0.00, accent);
+  conic.addColorStop(0.12, '#ffffff');
+  conic.addColorStop(0.24, accent2);
+  conic.addColorStop(0.42, 'rgba(148, 163, 184, 0.18)');
+  conic.addColorStop(0.50, accent2);
+  conic.addColorStop(0.62, '#ffffff');
+  conic.addColorStop(0.74, accent);
+  conic.addColorStop(0.92, 'rgba(148, 163, 184, 0.18)');
+  conic.addColorStop(1.00, accent);
+
+  // Pass 1: Wide outer neon bloom aura
+  ctx.save();
+  roundRect(ctx, bx, by, bw, bh, br);
+  ctx.lineWidth = 6.5;
+  ctx.globalAlpha = 0.42 * breath;
+  ctx.strokeStyle = conic;
+  ctx.shadowColor = accent;
+  ctx.shadowBlur = 18 * breath;
   ctx.stroke();
+  ctx.restore();
+
+  // Pass 2: Secondary counter-glow bloom
+  ctx.save();
+  roundRect(ctx, bx, by, bw, bh, br);
+  ctx.lineWidth = 3.2;
+  ctx.globalAlpha = 0.85;
+  ctx.strokeStyle = conic;
+  ctx.shadowColor = accent2;
+  ctx.shadowBlur = 10;
+  ctx.stroke();
+  ctx.restore();
+
+  // Pass 3: Dual-head traveling luminous energy comets along exact rounded-rect perimeter
+  ctx.save();
+  roundRect(ctx, bx, by, bw, bh, br);
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = 'round';
+  ctx.setLineDash([165, perim / 2 - 165]);
+  ctx.lineDashOffset = -p * perim;
+  ctx.strokeStyle = '#ffffff';
+  ctx.shadowColor = accent;
+  ctx.shadowBlur = 16;
+  ctx.globalAlpha = 0.95;
+  ctx.stroke();
+
+  // Secondary offset comet head in accent2
+  ctx.lineWidth = 2.0;
+  ctx.setLineDash([110, perim / 2 - 110]);
+  ctx.lineDashOffset = -(p * perim + perim * 0.25);
+  ctx.strokeStyle = accent2;
+  ctx.shadowColor = accent2;
+  ctx.shadowBlur = 14;
+  ctx.globalAlpha = 0.85;
+  ctx.stroke();
+  ctx.restore();
+
+  // Pass 4: Crisp inner hairline highlight
+  ctx.save();
+  roundRect(ctx, bx + 2, by + 2, bw - 4, bh - 4, br - 2);
+  ctx.lineWidth = 0.9;
+  ctx.globalAlpha = 0.35;
+  ctx.strokeStyle = conic;
+  ctx.stroke();
+  ctx.restore();
 
   ctx.restore();
 }
