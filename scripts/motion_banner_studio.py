@@ -75,10 +75,10 @@ SCENES = [
         "theme": "gravity_compress",
     },
     {
-        "id": "telestreambot",
-        "repo": "TeleStreamBot",
+        "id": "somethinggram",
+        "repo": "Somethinggram",
         "branch": "Master",
-        "title": "TeleStreamBot",
+        "title": "Somethinggram",
         "eyebrow": "PATCHED TDLIB v1.8.71 · FAIR-SHARE 32 MiB",
         "subtitle": "8-way parallel Telegram uploader & desktop media streamer with split SOCKS5 routing.",
         "pills": ["8-Lane Parallel", "32 MiB Fair-Share", "Zero-Port IPC"],
